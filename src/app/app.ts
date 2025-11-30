@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Field, form, minLength, required } from '@angular/forms/signals';
+import { Field, form, minLength, required, validate } from '@angular/forms/signals';
 import { JsonPipe } from '@angular/common';
 
 interface LoginFormValues {
@@ -21,7 +21,17 @@ export class App {
   });
   loginForm = form(this.loginFormModel, (schemaPath) => {
     required(schemaPath.email, { message: 'Pole email jest wymagane. ' });
-    minLength(schemaPath.email, 5, { message: 'Pole jest zbyt krótke.'});
+    minLength(schemaPath.email, 5, { message: 'Pole jest zbyt krótke.' });
     required(schemaPath.password, { message: 'Pole hasło jest wymagane. ' });
+    validate(schemaPath.password, ({ value }) => {
+      if (value().includes('a')) {
+        return {
+          kind: 'forbiddenALetter',
+          message: 'To pole nie może zawierać litery "A"',
+        };
+      }
+
+      return null;
+    });
   });
 }

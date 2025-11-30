@@ -2,12 +2,17 @@
 
 <!--<button class="text-2xl font-bold bg-pink-400 rounded-2xl" (click)="increment()">+</button>-->
 
-<form class="flex flex-col">
-  <input type="email" [field]="loginForm.email" >
+<form class="flex flex-col gap-3">
+  <input class="border rounded-2xl bg-neutral-100" type="email" [field]="loginForm.email" />
   @if (loginForm.email().touched() && loginForm.email().invalid()) {
     <div class="text-red-600 font-bold text-sm">
       {{ loginForm.email().errors()[0].message }}
     </div>
   }
-  <input type="password" [field]="loginForm.password" >
+  <input class="border rounded-2xl bg-neutral-100" [field]="loginForm.password" />
+  @if (loginForm.password().touched() && loginForm.password().invalid()) {
+    <div class="text-red-600 font-bold text-sm">
+      {{ loginForm.password().errors()[0].message }}
+    </div>
+  }
 </form>
