@@ -15,4 +15,15 @@
       {{ loginForm.password().errors()[0].message }}
     </div>
   }
+
+  <app-counter [field]="loginForm.age" />
+  @if (loginForm.age().touched() && loginForm.age().invalid()) {
+    <div class="text-red-600 font-bold text-sm">
+      {{ loginForm.age().errors()[0].message }}
+    </div>
+  }
+
+  @if (loginForm().touched() && loginForm().invalid()) {
+    <div class="text-red-600 font-bold text-sm">Formularz jest błędny!</div>
+  }
 </form>
