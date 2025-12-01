@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Field, form, minLength, required, validate } from '@angular/forms/signals';
+import { Field, form, minLength, required, validate, validateHttp } from '@angular/forms/signals';
 import { JsonPipe } from '@angular/common';
 
 interface LoginFormValues {
@@ -32,6 +32,22 @@ export class App {
       }
 
       return null;
+    });
+    validateHttp(schemaPath.email, {
+      request: ({ value }) => `https://jsonplaceholder.typicode.com/posts/${value()}`,
+      onSuccess: (response: any) => {
+        if (response.id === 1) {
+          return {
+            kind: 'usernameTaken',
+            message: 'Username is already taken',
+          };
+        }
+        return null;
+      },
+      onError: (error) => ({
+        kind: 'networkError',
+        message: 'Could not verify username availability',
+      }),
     });
   });
 }
